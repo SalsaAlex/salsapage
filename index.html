@@ -20,6 +20,63 @@
         salsatobias's blog
     </footer>
 
+    <audio id="player" preload="auto" autoplay loop>
+        <source src="page_theme1.mp3" type="audio/mp3">
+    </audio>
+
+    <div style="display:flex; justify-content:center; gap:10px;">
+        <button id="toggleaudiobutton" style="height:80px;width:200px;" onclick="toggleAudio()">
+            toggle music<br>
+        </button>
+        <button id="songbutton" style="height:80px;width:200px;" onclick="nextSong()">
+            now playing: none
+        </button>
+    </div>
+
+    <script>
+        const playlist = [
+            {file: "page_theme1.mp3", name:"Bloom Bombs - Shaun McGlinn"},
+            {file: "page_theme2.mp3", name:"Jerma Twitch Intro / Outro"}
+        ]
+
+        let currentSong = 0;
+
+        const player = document.getElementById("player");
+        const button = document.getElementById("songbutton")
+
+        // automatically advance when a song ends
+        player.addEventListener("ended", nextSong);
+
+        function loadSong(index) {
+            currentSong = (index + playlist.length) % playlist.length;
+
+            player.src = playlist[currentSong].file;
+            button.textContent = `now playing: ${playlist[currentSong].name}`;
+        }
+
+
+        function toggleAudio() {
+            if (player.paused) {
+                player.play();
+                button.textContent = `now playing: ${playlist[currentSong].name}`;
+            } else {
+                player.pause();
+                button.textContent = `now playing: none`;
+            }
+            player.volume = 0.2
+        }
+
+        function nextSong() {
+            loadSong(currentSong + 1);
+            player.play();
+            player.volume = 0.2
+        }
+
+
+        // Initialize playlist
+        loadSong(0);
+    </script>
+
     <body>
 
         <div style="display: flexbox;;">
